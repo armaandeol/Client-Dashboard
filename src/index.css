@@ -1,0 +1,62 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom map marker styles */
+.client-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.client-marker {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background: #1a1a2e;
+}
+
+.client-marker:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.client-marker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.client-marker-initial {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Leaflet tooltip override */
+.leaflet-tooltip {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+  backdrop-filter: blur(4px);
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: rgba(0, 0, 0, 0.8) !important;
+}
